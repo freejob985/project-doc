@@ -1,0 +1,40 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1E40AF;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="book-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F1F5F9;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background with rounded corners for iOS -->
+  <rect width="180" height="180" rx="40" fill="url(#bg-gradient)"/>
+  
+  <!-- Book -->
+  <rect x="45" y="52" width="90" height="76" rx="8" fill="url(#book-gradient)" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="45" y="52" width="12" height="76" rx="6" fill="#1E40AF"/>
+  
+  <!-- Pages -->
+  <rect x="64" y="68" width="60" height="2" rx="1" fill="#94A3B8"/>
+  <rect x="64" y="76" width="52" height="2" rx="1" fill="#94A3B8"/>
+  <rect x="64" y="84" width="56" height="2" rx="1" fill="#94A3B8"/>
+  <rect x="64" y="92" width="48" height="2" rx="1" fill="#94A3B8"/>
+  <rect x="64" y="100" width="54" height="2" rx="1" fill="#94A3B8"/>
+  <rect x="64" y="108" width="50" height="2" rx="1" fill="#94A3B8"/>
+  
+  <!-- Code Symbol -->
+  <g transform="translate(110, 45)">
+    <circle cx="0" cy="0" r="14" fill="#10B981"/>
+    <path d="M-7 -3 L-3 0 L-7 3" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M7 -3 L3 0 L7 3" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Arabic Text -->
+  <g transform="translate(90, 145)">
+    <rect x="-22" y="-7" width="44" height="14" rx="7" fill="#F59E0B"/>
+    <text x="0" y="2" text-anchor="middle" fill="white" font-family="Arial" font-size="9" font-weight="bold">برمجة</text>
+  </g>
+</svg>
