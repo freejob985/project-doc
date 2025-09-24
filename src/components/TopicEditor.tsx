@@ -108,13 +108,13 @@ export const TopicEditor: React.FC<TopicEditorProps> = ({ topic, onSave }) => {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             onKeyDown={handleKeyDown}
-            className="text-2xl font-bold bg-transparent border-none outline-none text-gray-900 dark:text-white placeholder-gray-500 flex-1 mr-4"
+            className="text-2xl font-bold bg-transparent border-none outline-none text-gray-900 dark:text-white placeholder-gray-500 flex-1 mr-6"
             placeholder="عنوان الموضوع..."
             dir="auto"
           />
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             {hasUnsavedChanges && (
-              <span className="inline-flex items-center gap-1 text-sm text-amber-600 dark:text-amber-400">
+              <span className="inline-flex items-center gap-1 text-sm text-amber-600 dark:text-amber-400 mr-2">
                 <Clock className="w-4 h-4" />
                 تغييرات غير محفوظة
               </span>

@@ -4,7 +4,9 @@ const STORAGE_KEYS = {
   LANGUAGES: 'doc_languages',
   TOPICS: 'doc_topics',
   SETTINGS: 'doc_settings',
-  THEME: 'doc_theme'
+  THEME: 'doc_theme',
+  SELECTED_LANGUAGE: 'doc_selected_language',
+  SELECTED_TOPIC: 'doc_selected_topic'
 };
 
 export const storage = {
@@ -95,6 +97,34 @@ export const storage = {
     if (data.topics) {
       storage.saveTopics(data.topics);
     }
+  },
+
+  // Selected Language
+  saveSelectedLanguage: (languageId: string | null) => {
+    if (languageId) {
+      localStorage.setItem(STORAGE_KEYS.SELECTED_LANGUAGE, languageId);
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.SELECTED_LANGUAGE);
+    }
+  },
+
+  getSelectedLanguage: (): string | null => {
+    const stored = localStorage.getItem(STORAGE_KEYS.SELECTED_LANGUAGE);
+    return stored || null;
+  },
+
+  // Selected Topic
+  saveSelectedTopic: (topicId: string | null) => {
+    if (topicId) {
+      localStorage.setItem(STORAGE_KEYS.SELECTED_TOPIC, topicId);
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.SELECTED_TOPIC);
+    }
+  },
+
+  getSelectedTopic: (): string | null => {
+    const stored = localStorage.getItem(STORAGE_KEYS.SELECTED_TOPIC);
+    return stored || null;
   },
 
   // Clear all data

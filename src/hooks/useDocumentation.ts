@@ -29,7 +29,9 @@ export const useDocumentation = () => {
             ...prev,
             languages: dbLanguages,
             topics: dbTopics,
-            darkMode: storage.getTheme()
+            darkMode: storage.getTheme(),
+            selectedLanguageId: storage.getSelectedLanguage(),
+            selectedTopicId: storage.getSelectedTopic()
           }));
           
           // Also save to localStorage for offline access
@@ -45,7 +47,9 @@ export const useDocumentation = () => {
             ...prev,
             languages,
             topics,
-            darkMode
+            darkMode,
+            selectedLanguageId: storage.getSelectedLanguage(),
+            selectedTopicId: storage.getSelectedTopic()
           }));
         }
       } catch (error) {
@@ -59,7 +63,9 @@ export const useDocumentation = () => {
           ...prev,
           languages,
           topics,
-          darkMode
+          darkMode,
+          selectedLanguageId: storage.getSelectedLanguage(),
+          selectedTopicId: storage.getSelectedTopic()
         }));
       }
     };
@@ -214,6 +220,8 @@ export const useDocumentation = () => {
       selectedLanguageId: id,
       selectedTopicId: null
     }));
+    // Save selected language to localStorage
+    storage.saveSelectedLanguage(id);
   }, []);
 
   const selectTopic = useCallback((id: string | null) => {
@@ -221,6 +229,8 @@ export const useDocumentation = () => {
       ...prev,
       selectedTopicId: id
     }));
+    // Save selected topic to localStorage
+    storage.saveSelectedTopic(id);
   }, []);
 
   // Search and filter

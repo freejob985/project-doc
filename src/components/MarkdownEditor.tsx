@@ -94,10 +94,6 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
 
   // Convert markdown to HTML with proper RTL/LTR handling
   const renderMarkdown = useCallback((text: string): string => {
-    // Initialize highlight.js
-    hljs.configure({
-      languages: ['javascript', 'typescript', 'python', 'java', 'cpp', 'c', 'csharp', 'php', 'html', 'css', 'scss', 'json', 'xml', 'sql', 'bash', 'shell', 'jsx', 'tsx', 'vue', 'go', 'rust', 'swift', 'kotlin', 'dart', 'yaml', 'markdown']
-    });
 
     return text
       // Headers with proper direction
@@ -131,14 +127,23 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
         // Highlight the code
         let highlightedCode = code.trim();
         try {
-          if (language && language !== 'text') {
+          if (language && language !== 'text' && language !== 'plain') {
             const result = hljs.highlight(highlightedCode, { language: language.toLowerCase() });
             highlightedCode = result.value;
           } else {
-            highlightedCode = hljs.highlightAuto(highlightedCode).value;
+            // Try auto-detection
+            const result = hljs.highlightAuto(highlightedCode);
+            highlightedCode = result.value;
           }
         } catch (error) {
-          highlightedCode = code.trim();
+          console.warn('Highlight.js error:', error);
+          // Fallback: escape HTML and wrap in <pre><code>
+          highlightedCode = code.trim()
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
         }
         
         return `
@@ -240,6 +245,24 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
       .replace(/\n\n/g, '</p><p class="mb-4 leading-relaxed">')
       .replace(/\n/g, '<br>');
   }, [detectDirection, images]);
+
+  // Initialize highlight.js
+  React.useEffect(() => {
+    // Configure highlight.js
+    hljs.configure({
+      languages: ['javascript', 'typescript', 'python', 'java', 'cpp', 'c', 'csharp', 'php', 'html', 'css', 'scss', 'json', 'xml', 'sql', 'bash', 'shell', 'jsx', 'tsx', 'vue', 'go', 'rust', 'swift', 'kotlin', 'dart', 'yaml', 'markdown', 'plaintext', 'text'],
+      ignoreUnescapedHTML: true,
+      throwUnescapedHTML: false
+    });
+    
+    // Register additional languages if needed
+    try {
+      // This ensures highlight.js is properly initialized
+      hljs.highlightAll();
+    } catch (error) {
+      console.warn('Highlight.js initialization error:', error);
+    }
+  }, []);
 
   // Add global functions for image modal and code copying
   React.useEffect(() => {
