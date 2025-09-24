@@ -5,6 +5,11 @@
 /* Apply Arabic fonts */
 body {
   font-family: 'Tajawal', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  color: #1f2937;
+}
+
+.dark body {
+  color: #f9fafb;
 }
 
 /* Code and monospace elements */
@@ -12,14 +17,81 @@ code, pre, textarea.code-editor {
   font-family: 'Fira Code', 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
 }
 
-/* Apply Arabic fonts */
-body {
-  font-family: 'Tajawal', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+/* Ensure all text is visible in dark mode */
+* {
+  color: inherit;
 }
 
-/* Code and monospace elements */
-code, pre, textarea.code-editor {
-  font-family: 'Fira Code', 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+.dark * {
+  color: inherit;
+}
+
+/* Fix for any remaining black text in dark mode */
+.dark p, .dark span, .dark div, .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+  color: #f9fafb !important;
+}
+
+.dark input, .dark textarea {
+  color: #f9fafb !important;
+}
+
+.dark button {
+  color: #f9fafb !important;
+}
+
+/* Additional dark mode text fixes */
+.dark label {
+  color: #f9fafb !important;
+}
+
+.dark a {
+  color: #60a5fa !important;
+}
+
+.dark a:hover {
+  color: #93c5fd !important;
+}
+
+/* Ensure placeholder text is visible in dark mode */
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #9ca3af !important;
+}
+
+/* Fix for any text that might be using default black color */
+.dark *:not([class*="text-"]) {
+  color: #f9fafb !important;
+}
+
+/* Specific fixes for common elements */
+.dark .text-gray-900 {
+  color: #f9fafb !important;
+}
+
+.dark .text-black {
+  color: #f9fafb !important;
+}
+
+/* Override any hardcoded black colors */
+.dark [style*="color: black"],
+.dark [style*="color: #000"],
+.dark [style*="color: #000000"] {
+  color: #f9fafb !important;
+}
+
+/* Ensure all text elements have proper contrast in dark mode */
+.dark {
+  color-scheme: dark;
+}
+
+/* Fix for any remaining invisible text */
+.dark * {
+  color: #f9fafb;
+}
+
+/* Override any text that might be using default browser colors */
+.dark *:not([class*="text-"]):not([style*="color"]) {
+  color: #f9fafb !important;
 }
 
 /* Custom scrollbar */
